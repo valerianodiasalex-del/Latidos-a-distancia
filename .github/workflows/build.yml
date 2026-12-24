@@ -10,7 +10,7 @@ jobs:
           unzip -o proyecto.zip -d obra
           cp google-services.json obra/app/
           mkdir -p obra/app/src/main/res/raw
-          cp latido.mp3 obra/app/src/main/res/raw/
+          cp Latido.mp3 obra/app/src/main/res/raw/
           if [ -f servidor.txt ]; then
             URL=$(tr -d ' \r\n' < servidor.txt)
             sed -i "s|https://TU-WORKER.workers.dev|$URL|" obra/app/src/main/java/com/latidos/distancia/MainActivity.kt
