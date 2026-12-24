@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "608731012578",
+    "project_id": "latidos-a-distancia-dbef4",
+    "storage_bucket": "latidos-a-distancia-dbef4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:608731012578:android:479d4e1dd44b79e4a2edbb",
+        "android_client_info": {
+          "package_name": "com.latidos.distancia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCKgizeqiSsGVgVD_1l52Y7lMlZRfkI6kA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
