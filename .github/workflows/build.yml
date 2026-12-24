@@ -1,0 +1,27 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar proyecto
+        run: |
+          unzip -o proyecto.zip -d obra
+          cp google-services.json obra/app/
+          mkdir -p obra/app/src/main/res/raw
+          cp latido.mp3 obra/app/src/main/res/raw/
+          if [ -f servidor.txt ]; then
+            URL=$(tr -d ' \r\n' < servidor.txt)
+            sed -i "s|https://TU-WORKER.workers.dev|$URL|" obra/app/src/main/java/com/latidos/distancia/MainActivity.kt
+          fi
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v3
+        with: { gradle-version: '8.7' }
+      - run: gradle assembleDebug
+        working-directory: obra
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latidos-apk
+          path: obra/app/build/outputs/apk/debug/app-debug.apk
